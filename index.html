@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/png" href="./heart.png" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Figtree:ital,wght@0,300..900;1,300..900&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              // Primary neon colors for accents
+              "neon-blue": "#00d4ff",
+              "neon-cyan": "#00ffff",
+              "neon-purple": "#8b5cf6",
+              "neon-violet": "#a855f7",
+              "neon-indigo": "#6366f1",
+              "neon-pink": "#ff0080",
+              "neon-magenta": "#ff00ff",
+              "neon-orange": "#ffa500",
+
+              // Highlight colors (yellow/green)
+              "neon-yellow": "#ffff00",
+              "neon-green": "#00ff88",
+              "neon-lime": "#32cd32",
+
+              // Dark theme backgrounds
+              "dark-bg": "#0a0a0a",
+              "darker-bg": "#050505",
+              "darkest-bg": "#000000",
+              "card-bg": "#1a1a1a",
+              "card-darker": "#0f0f0f",
+
+              // Glass/translucent effects
+              "glass-bg": "rgba(24,31,42,0.7)",
+              "glass-purple": "rgba(139,92,246,0.1)",
+              "glass-blue": "rgba(0,212,255,0.1)",
+              "glass-pink": "rgba(255,0,128,0.1)",
+              "glass-indigo": "rgba(99,102,241,0.1)",
+              "glass-violet": "rgba(168,85,247,0.1)",
+
+              // Border colors for glass effects
+              "border-purple": "rgba(139,92,246,0.3)",
+              "border-blue": "rgba(0,212,255,0.3)",
+              "border-pink": "rgba(255,0,128,0.3)",
+              "border-indigo": "rgba(99,102,241,0.3)",
+              "border-violet": "rgba(168,85,247,0.3)",
+            },
+            fontFamily: {
+              orbitron: ["Orbitron", "monospace"],
+              tech: ["Share Tech Mono", "monospace"],
+              figtree: ["Figtree", "sans-serif"],
+              caveat: ["Caveat", "cursive"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      @keyframes glitch {
+        0%,
+        100% {
+          transform: translate(0);
+          opacity: 1;
+        }
+        20% {
+          transform: translate(-2px, 2px);
+          opacity: 0.8;
+        }
+        40% {
+          transform: translate(-2px, -2px);
+          opacity: 0.9;
+        }
+        60% {
+          transform: translate(2px, 2px);
+          opacity: 0.7;
+        }
+        80% {
+          transform: translate(2px, -2px);
+          opacity: 0.8;
+        }
+      }
+
+      .glitch-text {
+        position: relative;
+      }
+
+      .glitch-text::before {
+        content: attr(data-text);
+        position: absolute;
+        color: #ff0080;
+        z-index: -1;
+        inset: 0;
+        animation: glitch 2s infinite;
+      }
+
+      .glitch-text::after {
+        content: attr(data-text);
+        position: absolute;
+        color: #00d4ff;
+        z-index: -2;
+        inset: 0;
+        animation: glitch 2s infinite reverse;
+      }
+
+      @keyframes typing {
+        from {
+          width: 0;
+        }
+        to {
+          width: 100%;
+        }
+      }
+      @keyframes blink {
+        0%,
+        100% {
+          border-color: transparent;
+        }
+        50% {
+          border-color: #00ff88;
+        }
+      }
+      /* .typing-text {
+        display: inline-block;
+        overflow: hidden;
+        border-right: 2px solid #00ff88;
+        animation: typing 3s steps(40, end) 1 both, blink 0.7s step-end infinite;
+      } */
+
+      body::-webkit-scrollbar {
+        display: none;
+      }
+    </style>
+  </head>
+  <body class="bg-darkest-bg text-white font-tech overflow-x-hidden">
+    <div
+      id="header-div"
+      class="w-screen h-16 bg-glass-purple border-b border-border-purple backdrop-blur-md fixed top-0 left-0 z-30 flex items-center justify-center"
+    >
+      <h1
+        id="header-text"
+        class="text-2xl font-bold text-neon-yellow font-orbitron"
+      >
+        Happy Birthday!
+      </h1>
+    </div>
+
+    <div class="relative">
+      <div class="sticky top-0 left-0 w-full h-screen z-10">
+        <video
+          id="first-video"
+          class="absolute inset-0 object-cover object-center opacity-50 h-screen w-screen"
+          src="http://sylvan.apple.com/Aerials/2x/Videos/comp_L004_C011_PS_v01_SDR_PS_20180925_SDR_4K_HEVC.mov"
+          autoplay
+          loop
+          muted
+          playsinline
+        ></video>
+
+        <div class="absolute inset-0 backdrop-blur-[1px]">
+          <div
+            id="fixed-banner"
+            class="transition-all duration-0 w-full h-full pt-16 p-8 flex flex-row items-center justify-center"
+          >
+            <div
+              id="big-counter"
+              class="w-1/3 pl-5 hidden md:grid grid-cols-3 grid-rows-3 gap-4 mb-8 select-none max-w-lg mx-auto"
+            >
+              <!-- Years: spans 2 columns -->
+              <div
+                class="col-span-2 row-span-1 flex flex-col items-center justify-center bg-dark-bg/70 rounded-xl p-3 border-2 border-neon-yellow shadow-lg"
+              >
+                <span
+                  id="years"
+                  class="font-orbitron text-[5rem] font-extrabold text-neon-yellow leading-none"
+                  >0</span
+                >
+                <span
+                  class="text-xl font-bold uppercase tracking-widest text-neon-yellow"
+                  >Years</span
+                >
+              </div>
+              <!-- Months -->
+              <div
+                class="col-span-1 row-span-1 flex flex-col items-center justify-center bg-dark-bg/70 rounded-xl p-3 border-2 border-neon-cyan shadow-lg"
+              >
+                <span
+                  id="months"
+                  class="font-orbitron text-[3.5rem] font-bold text-neon-cyan leading-none"
+                  >0</span
+                >
+                <span
+                  class="text-lg font-bold uppercase tracking-widest text-neon-cyan"
+                  >Months</span
+                >
+              </div>
+              <!-- Days: spans 2 rows -->
+              <div
+                class="col-span-1 row-span-2 flex flex-col items-center justify-center bg-dark-bg/70 rounded-xl p-3 border-2 border-neon-green shadow-lg"
+              >
+                <span
+                  id="days"
+                  class="font-orbitron text-[2.8rem] font-bold text-neon-green leading-none"
+                  >0</span
+                >
+                <span
+                  class="text-base font-bold uppercase tracking-widest text-neon-green"
+                  >Days</span
+                >
+              </div>
+              <!-- Hours -->
+              <div
+                class="col-span-1 row-span-1 flex flex-col items-center justify-center bg-dark-bg/70 rounded-xl p-3 border-2 border-neon-purple shadow-lg"
+              >
+                <span
+                  id="hours"
+                  class="font-orbitron text-[2rem] font-bold text-neon-purple leading-none"
+                  >0</span
+                >
+                <span
+                  class="text-base font-bold uppercase tracking-widest text-neon-purple"
+                  >Hours</span
+                >
+              </div>
+              <!-- Minutes -->
+              <div
+                class="col-span-1 row-span-1 flex flex-col items-center justify-center bg-dark-bg/70 rounded-xl p-3 border-2 border-neon-pink shadow-lg"
+              >
+                <span
+                  id="minutes"
+                  class="font-orbitron text-[1.5rem] font-bold text-neon-pink leading-none"
+                  >0</span
+                >
+                <span
+                  class="text-base font-bold uppercase tracking-widest text-neon-pink"
+                  >Minutes</span
+                >
+              </div>
+              <!-- Seconds: slightly bigger than hours/minutes -->
+              <div
+                class="col-span-1 row-span-1 flex flex-col items-center justify-center bg-dark-bg/70 rounded-xl p-3 border-2 border-neon-magenta shadow-lg"
+              >
+                <span
+                  id="seconds"
+                  class="font-orbitron text-[2.2rem] font-extrabold text-neon-magenta leading-none"
+                  >0</span
+                >
+                <span
+                  class="text-base font-bold uppercase tracking-widest text-neon-magenta"
+                  >Seconds</span
+                >
+              </div>
+              <div
+                class="col-span-1 row-span-1 flex flex-col items-center justify-center bg-dark-bg/70 rounded-xl p-3 border-2 border-neon-yellow shadow-lg animate-pulse"
+              >
+                <span
+                  id="prompt-text"
+                  class="font-tech text-sm text-neon-yellow text-center break-words leading-tight"
+                  >the moment is finally here and it's so magical</span
+                >
+              </div>
+            </div>
+
+            <div
+              class="w-[55%] flex flex-col h-full items-center justify-center"
+            >
+              <h1
+                class="text-6xl md:text-8xl font-orbitron font-bold text-center mt-5"
+              >
+                <span
+                  class="glitch-text text-neon-green"
+                  data-text="FINALLY"
+                  id="FINALLY"
+                  >FINALLY</span
+                >
+              </h1>
+              <h1
+                class="text-6xl md:text-8xl font-orbitron font-bold text-center mt-5"
+              >
+                <span
+                  class="glitch-text text-neon-green"
+                  data-text="TIME"
+                  id="TIME"
+                  >TIME</span
+                >
+              </h1>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- <div class="h-screen w-full"></div> -->
+
+      <div
+        id="relative-banner"
+        class="relative z-20 flex-col px-5 md:px-10 pb-10"
+      >
+        <div
+          class="w-full rounded-[2rem] border-2 border-border-blue bg-glass-blue shadow-[0_-25px_50px_rgba(0,212,255,0.15)] backdrop-blur-md p-0 md:p-5"
+        >
+          <div
+            class="w-full h-full bg-card-darker/50 rounded-[1rem] pt-3 border border-border-purple p-6"
+          >
+            <!-- First Paragraph -->
+            <div class="space-y-6">
+              <p
+                class="text-neon-green font-tech text-lg leading-relaxed typing-animation"
+              >
+                <span class="typing-text"
+                  >Hey there! I can't believe it's finally time to write this
+                  letter to you. After all these years of friendship, I wanted
+                  to create something special to celebrate you and everything
+                  you mean to me. This whole experience is my way of showing how
+                  much I care.
+                </span>
+              </p>
+
+              <p
+                class="text-neon-cyan font-tech text-lg leading-relaxed typing-animation"
+              >
+                <span class="typing-text"
+                  >Remember when we first met? I think about those early days
+                  all the time - how we instantly clicked and became
+                  inseparable. You've been there through all my ups and downs,
+                  always ready with a laugh or a shoulder to lean on. Your
+                  friendship has been one of the greatest gifts in my life.
+                </span>
+              </p>
+
+              <p
+                class="text-neon-purple font-tech text-lg leading-relaxed typing-animation"
+              >
+                <span class="typing-text"
+                  >I wanted to tell you about all the little things I love about
+                  you - your infectious laugh that can brighten any room, the
+                  way you always know exactly what to say when I'm feeling down,
+                  and how you never judge me for my weird obsessions or
+                  late-night ramblings. You're just the best.
+                </span>
+              </p>
+
+              <p
+                class="text-neon-orange font-tech text-lg leading-relaxed typing-animation"
+              >
+                <span class="typing-text"
+                  >This whole thing might seem a bit extra, but that's kind of
+                  the point! You deserve all the celebration and more. I put
+                  together this interactive experience because I wanted to
+                  create something as unique and special as our friendship.
+                  Every animation, every color, every detail is there because of
+                  you.
+                </span>
+              </p>
+
+              <p
+                class="text-neon-blue font-tech text-lg leading-relaxed typing-animation"
+              >
+                <span class="typing-text"
+                  >I hope this brings a smile to your face and reminds you of
+                  how much you're loved. You've made such a difference in my
+                  life, and I wanted to find a way to express that beyond just
+                  saying "thank you." Sometimes words aren't enough, so I made
+                  this instead!
+                </span>
+              </p>
+
+              <p
+                class="text-neon-magenta font-tech text-lg leading-relaxed typing-animation"
+              >
+                <span class="typing-text"
+                  >Here's to many more years of adventures, inside jokes, and
+                  being each other's person. Thank you for being you, and thank
+                  you for being my friend. I love you so much, and I can't wait
+                  to see what amazing things the future holds for you.
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative" id="layer-two">
+      <div class="sticky top-0 left-0 w-full h-screen z-10">
+        <!-- src="./heart2.mp4" -->
+        <video
+          id="second-video"
+          src="http://sylvan.apple.com/Aerials/2x/Videos/comp_GL_G010_C006_PSNK_NOSUN_v12_SDR_PS_FINAL_20180709_SDR_4K_HEVC.mov"
+          class="absolute inset-0 object-cover object-center opacity-50 h-screen w-screen"
+          autoplay
+          loop
+          muted
+          playsinline
+        ></video>
+        <div
+          class="absolute inset-0 flex items-center justify-center z-20 pointer-events-none"
+        >
+          <div
+            class="grid grid-cols-2 grid-rows-7 md:grid-cols-7 md:grid-rows-2 gap-3 w-[90vw] max-w-6xl mx-auto"
+          >
+            <img
+              src="https://picsum.photos/seed/1/800/600"
+              alt="Demo Collage 1"
+              class="rounded-xl object-cover w-full h-40 shadow-lg"
+            />
+            <img
+              src="https://picsum.photos/seed/2/800/600"
+              alt="Demo Collage 2"
+              class="rounded-xl object-cover w-full h-40 shadow-lg"
+            />
+            <img
+              src="https://picsum.photos/seed/3/800/600"
+              alt="Demo Collage 3"
+              class="rounded-xl object-cover w-full h-40 shadow-lg"
+            />
+            <img
+              src="https://picsum.photos/seed/4/800/600"
+              alt="Demo Collage 4"
+              class="rounded-xl object-cover w-full h-40 shadow-lg"
+            />
+            <img
+              src="https://picsum.photos/seed/5/800/600"
+              alt="Demo Collage 5"
+              class="rounded-xl object-cover w-full h-40 shadow-lg"
+            />
+            <img
+              src="https://picsum.photos/seed/6/800/600"
+              alt="Demo Collage 6"
+              class="rounded-xl object-cover w-full h-40 shadow-lg"
+            />
+            <img
+              src="https://picsum.photos/seed/7/800/600"
+              alt="Demo Collage 7"
+              class="rounded-xl object-cover w-full h-40 shadow-lg"
+            />
+
+            <img
+              src="https://picsum.photos/seed/8/800/600"
+              alt="Demo Collage 8"
+              class="rounded-xl object-cover w-full h-40 shadow-lg"
+            />
+            <img
+              src="https://picsum.photos/seed/9/800/600"
+              alt="Demo Collage 9"
+              class="rounded-xl object-cover w-full h-40 shadow-lg"
+            />
+            <img
+              src="https://picsum.photos/seed/10/800/600"
+              alt="Demo Collage 10"
+              class="rounded-xl object-cover w-full h-40 shadow-lg"
+            />
+            <img
+              src="https://picsum.photos/seed/11/800/600"
+              alt="Demo Collage 11"
+              class="rounded-xl object-cover w-full h-40 shadow-lg"
+            />
+            <img
+              src="https://picsum.photos/seed/12/800/600"
+              alt="Demo Collage 12"
+              class="rounded-xl object-cover w-full h-40 shadow-lg"
+            />
+            <img
+              src="https://picsum.photos/seed/13/800/600"
+              alt="Demo Collage 13"
+              class="rounded-xl object-cover w-full h-40 shadow-lg"
+            />
+            <img
+              src="https://picsum.photos/seed/14/800/600"
+              alt="Demo Collage 14"
+              class="rounded-xl object-cover w-full h-40 shadow-lg"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="relative h-screen w-full"></div>
+      <div
+        id="relative-banner-2"
+        class="relative h-screen z-20 flex-col px-10 pb-16 pt-32"
+      >
+        <div
+          class="max-w-3xl rounded-[2rem] border-2 border-border-blue shadow-[0_0px_50px_rgba(0,212,255,0.35)] backdrop-blur-md p-5"
+          style="
+            background: linear-gradient(
+              120deg,
+              rgba(255, 0, 255, 0.1) 0%,
+              rgba(0, 255, 255, 0.1) 33%,
+              rgba(0, 255, 128, 0.1) 66%,
+              rgba(255, 255, 0, 0.1) 100%
+            );
+          "
+        >
+          <!-- <div
+            class="w-full h-full bg-card-darker/50 rounded-[1rem] pt-3 border border-border-purple p-6"
+          > -->
+          <p
+            class="text-center text-5xl font-caveat text-neon-blue leading-relaxed"
+          >
+            Across the seasons <br />
+            We share moments in bright light <br />
+            Many more to come
+          </p>
+        </div>
+        <!-- </div> -->
+      </div>
+      <div class="relative flex flex-col items-center justify-center z-20">
+        <div
+          class="border-2 border-border-pink rounded-2xl shadow-xl px-10 py-8 max-w-3xl backdrop-blur-md"
+          style="
+            background: linear-gradient(
+              120deg,
+              rgba(255, 0, 255, 0.18) 0%,
+              rgba(255, 0, 128, 0.18) 33%,
+              rgba(255, 0, 64, 0.18) 66%,
+              rgba(255, 0, 32, 0.18) 100%
+            );
+          "
+        >
+          <p
+            class="text-xl font-caveat text-cyan-100 text-center mb-2 leading-relaxed"
+          >
+            As I sit here reflecting on our journey together, I'm filled with
+            gratitude for all the memories we've created. From those spontaneous
+            adventures to the quiet moments of understanding, every experience
+            has shaped the beautiful friendship we share today.
+          </p>
+          <br />
+          <p
+            class="text-xl font-caveat text-cyan-100 text-center mb-2 leading-relaxed"
+          >
+            You've taught me so much about kindness, resilience, and the power
+            of genuine connection. Your perspective on life has opened my eyes
+            to new possibilities, and your unwavering support has given me
+            strength during challenging times.
+          </p>
+          <br />
+          <p
+            class="text-xl font-caveat text-cyan-100 text-center leading-relaxed"
+          >
+            Looking ahead, I'm excited for all the adventures still to come.
+            Whether we're exploring new places, trying new things, or simply
+            enjoying each other's company, I know our friendship will continue
+            to grow and flourish in the most wonderful ways.
+          </p>
+          <br />
+          <p
+            class="text-xl font-caveat text-cyan-100 text-center leading-relaxed"
+          >
+            Thank you for being such an incredible friend. Here's to many more
+            years of laughter, growth, and shared experiences together.
+          </p>
+        </div>
+      </div>
+      <!-- <div class="relative h-screen w-full"></div> -->
+      <div
+        class="relative z-40 h-[200vh] w-full bg-gradient-to-b from-[#00000000] to-sky-400"
+      ></div>
+    </div>
+
+    <div class="relative" id="layer-three">
+      <!-- <div class="sticky top-0 left-0 w-full h-screen z-10">
+        <video
+          id="third-video"
+          src="http://sylvan.apple.com/Aerials/2x/Videos/comp_C003_C003_PS_v01_SDR_PS_20180925_SDR_4K_HEVC.mov"
+          class="absolute inset-0 object-cover object-center opacity-50 h-screen w-screen"
+          autoplay
+          loop
+          muted
+          playsinline
+        ></video>
+      </div> -->
+      <div
+        class="relative z-40 h-[200vh] w-full bg-gradient-to-b from-sky-400 to-sky-400"
+      ></div>
+      <div class="sticky top-0 left-0 w-full h-screen z-40 bg-sky-400">
+        <div
+          id="main-grid"
+          class="grid grid-rows-3 grid-cols-4 gap-4 w-full h-full px-20 py-32 scale-[5] will-change-transform"
+        >
+          <div
+            id="grid-one"
+            class="row-span-4 col-span-1 bg-pink-500 rounded-2xl flex items-center justify-center shadow-lg p-6"
+          >
+            <span
+              class="text-white text-[0.85rem] text-center font-bold font-figtree"
+              >I sat in the corner of a cave <br />
+              I dreamt up my darkest fears <br />
+              Soon my fears had faces <br />
+              Soon those faces had fangs <br />
+              <br />
+              She sat in a corner of the cave <br />
+              She had armor stronger than bullets <br />
+              Raindrops were dripping down <br />
+              Her armor melted in water <br />
+              <br />
+              I gave her my umbrella <br />
+              She fought with my fears all night <br />
+              I owed her a knight in armor <br />
+              She gave me a stupid hairdryer
+            </span>
+          </div>
+          <div
+            id="grid-two"
+            class="row-span-1 col-span-1 bg-yellow-400 rounded-xl flex items-center justify-center shadow-md p-4"
+          >
+            <span
+              class="text-gray-900 text-[0.65rem] font-semibold font-figtree"
+              >Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+              eiusmod tempor incididunt ut labore et dolore magna aliqua.
+            </span>
+          </div>
+          <div
+            id="grid-three"
+            class="row-span-2 col-span-1 bg-cyan-400 rounded-xl flex items-center justify-center shadow-md p-4"
+          >
+            <span class="text-gray-900 font-semibold font-figtree"
+              ><img
+                src="https://picsum.photos/seed/inline/1000/800"
+                alt="Demo Image"
+                class="rounded-xl object-contain w-full shadow-lg"
+            /></span>
+          </div>
+          <div
+            id="grid-four"
+            class="row-span-1 col-span-1 bg-lime-400 rounded-2xl flex flex-col items-center justify-center shadow-lg p-6"
+          >
+            <span
+              class="text-gray-900 text-[0.55rem] font-semibold font-figtree"
+              >Ut enim ad minim veniam, quis nostrud exercitation ullamco
+              laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure
+              dolor in reprehenderit in voluptate velit esse cillum dolore eu
+              fugiat nulla pariatur.
+            </span>
+          </div>
+          <div
+            id="grid-five"
+            class="row-span-2 col-span-1 bg-orange-400 rounded-xl flex items-center justify-center shadow-md p-4"
+          >
+            <img
+              src="https://picsum.photos/seed/card/1000/800"
+              alt="Demo Illustration"
+              class="rounded-xl object-contain w-full shadow-lg"
+            />
+          </div>
+          <div
+            id="grid-six"
+            class="row-span-1 col-span-1 bg-red-500 rounded-xl flex items-center justify-center shadow-md p-4"
+          >
+            <span class="text-white text-[0.55rem] font-semibold font-figtree"
+              >Excepteur sint occaecat cupidatat non proident, sunt in culpa qui
+              officia deserunt mollit anim id est laborum. Sed ut perspiciatis
+              unde omnis iste natus error sit voluptatem accusantium doloremque
+              laudantium.
+            </span>
+          </div>
+          <div
+            id="grid-seven"
+            class="row-span-1 col-span-2 bg-gray-900 rounded-xl flex items-center justify-center shadow-md p-4"
+          >
+            <span class="text-white text-[0.85rem] font-semibold font-figtree"
+              >Totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et
+              quasi architecto beatae vitae dicta sunt explicabo. Nemo enim
+              ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.
+            </span>
+          </div>
+          <div
+            id="grid-eight"
+            class="row-span-1 col-span-3 bg-white rounded-xl flex items-center justify-center shadow-md p-4"
+          >
+            <span
+              class="text-gray-900 text-[0.75rem] font-semibold font-figtree"
+              >Sed quia consequuntur magni dolores eos qui ratione voluptatem
+              sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia
+              dolor sit amet, consectetur, adipisci velit, sed quia non numquam
+              eius modi tempora incidunt ut labore et dolore magnam aliquam
+              quaerat voluptatem.
+            </span>
+          </div>
+        </div>
+      </div>
+      <div id="big-scroll" class="relative z-10 h-[1000vh] w-full"></div>
+    </div>
+
+    <div class="relative z-40" id="layer-four">
+      <div
+        class="relative w-full h-screen bg-gradient-to-b from-sky-400 to-cyan-400"
+      ></div>
+      <div
+        class="relative top-0 left-0 w-full h-screen z-40 flex flex-col items-stretch"
+      >
+        <div
+          class="flex-1 bg-gradient-to-r from-blue-500 via-cyan-400 to-sky-300 flex items-center justify-center"
+        >
+          <span
+            class="text-yellow-200 drop-shadow-lg text-7xl font-orbitron font-extrabold text-center"
+          >
+            HAPPY <span class="text-pink-500">BIRTHDAY</span>
+          </span>
+        </div>
+        <div
+          class="flex-1 bg-gradient-to-r from-pink-500 via-fuchsia-400 to-rose-300 flex items-center justify-center"
+        >
+          <span
+            class="text-rose-600 drop-shadow-lg text-7xl font-orbitron font-extrabold text-center"
+          >
+            I <span class="text-red-700">LOVE</span> YOU
+          </span>
+        </div>
+        <div
+          class="flex-1 bg-gradient-to-r from-yellow-400 via-orange-300 to-pink-200 flex items-center justify-center"
+        >
+          <span
+            class="text-blue-900 drop-shadow-lg text-7xl font-orbitron font-extrabold text-center"
+          >
+            MADE WITH <span class="text-red-500">❤️</span>
+            <span class="text-fuchsia-700">AND JS</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </body>
+
+  <script>
+    const fixedBanner = document.getElementById("fixed-banner");
+    const chapter = document.getElementById("relative-banner");
+    const second = document.getElementById("relative-banner-2");
+
+    function checkAge() {
+      const age = document.getElementById("years").textContent;
+      if (0 < age && age < 18) {
+        document.getElementById("relative-banner").style.display = "none";
+        document.getElementById("layer-two").style.display = "none";
+        document.getElementById("layer-three").style.display = "none";
+        document.getElementById("layer-four").style.display = "none";
+        document.getElementById("FINALLY").textContent = "COMING";
+        document.getElementById("FINALLY").setAttribute("data-text", "COMING");
+        document.getElementById("TIME").textContent = "SOON";
+        document.getElementById("TIME").setAttribute("data-text", "SOON");
+        document.getElementById("prompt-text").textContent =
+          "the moment is so close that I can feel it";
+        return true;
+      } else {
+        if (document.getElementById("FINALLY").textContent !== "FINALLY") {
+          window.location.reload();
+        }
+      }
+      return false;
+    }
+
+    window.addEventListener("scroll", () => {
+      const values = [
+        [0, 0, 1],
+        [45, 0, 1.45],
+        [20, 30, 2],
+        [20, -5, 2],
+        [-45, -20, 2],
+        [-105, 45, 3],
+        [-35, 45, 3],
+        [-15, -50, 1.35],
+        [0, 0, 1],
+      ];
+      const bigScroll = document.getElementById("big-scroll");
+      const bigScrollProgress =
+        (1 -
+          Math.max(
+            0,
+            Math.min(
+              1,
+              (bigScroll.getBoundingClientRect().top / window.innerHeight + 9) /
+                10
+            )
+          )) *
+        (values.length - 1);
+      const mainGrid = document.getElementById("main-grid");
+      const interp = () => {
+        const prev = values[Math.floor(bigScrollProgress)];
+        const next = values[Math.floor(bigScrollProgress) + 1];
+        const t = bigScrollProgress - Math.floor(bigScrollProgress);
+        if (!next) return values[values.length - 1];
+        return prev.map((v, i) => v + (next[i] - v) * t);
+      };
+      console.log(bigScrollProgress, interp());
+      mainGrid.style.transform = `translateX(${interp()[0]}%) translateY(${
+        interp()[1]
+      }%) scale(${interp()[2]})`;
+
+      if (checkAge()) return;
+      const rect = chapter.getBoundingClientRect();
+      const start = 0;
+      const end = window.innerHeight;
+      let progress = (rect.top - start) / (end - start);
+      progress = Math.max(0, Math.min(1, progress));
+      console.log(
+        rect.top,
+        window.innerHeight,
+        progress,
+        second.getBoundingClientRect().top
+      );
+      fixedBanner.style.opacity = progress + 0.001;
+      fixedBanner.style.transform = `scale(${1 - 0.2 * (1 - progress)})`;
+
+      secondProgress = Math.max(
+        -1,
+        Math.min(1, second.getBoundingClientRect().top / window.innerHeight)
+      );
+
+      second.style.transform = `translateX(${100 * secondProgress}vw)`;
+
+      const firstVideo = document.getElementById("first-video");
+      const secondVideo = document.getElementById("second-video");
+
+      if (secondVideo.getBoundingClientRect().top < 0) {
+        // firstVideo.style.opacity = 0;
+        // firstVideo.pause();
+      } else if (secondVideo.getBoundingClientRect().top < 100) {
+        document
+          .getElementById("header-div")
+          .classList.remove("bg-glass-purple");
+        document.getElementById("header-div").classList.add("bg-glass-pink");
+      } else {
+        // firstVideo.style.opacity = 0.5;
+        // firstVideo.play();
+        // For now no. @Cursor remind me every once in a while.
+        document.getElementById("header-div").classList.add("bg-glass-purple");
+        document.getElementById("header-div").classList.remove("bg-glass-pink");
+      }
+    });
+
+    // document.getElementById("second-video").playbackRate = 0.75;
+
+    window.history.pushState({}, "Demo", "/demo");
+
+    // Set your start date here
+    const startDate = new Date("2005-02-18T18:00:00Z");
+    function updateBigCounter() {
+      checkAge();
+      const now = new Date();
+      let years = now.getUTCFullYear() - startDate.getUTCFullYear();
+      let months = now.getUTCMonth() - startDate.getUTCMonth();
+      let days = now.getUTCDate() - startDate.getUTCDate();
+      let hours = now.getUTCHours() - startDate.getUTCHours();
+      let minutes = now.getUTCMinutes() - startDate.getUTCMinutes();
+      let seconds = now.getUTCSeconds() - startDate.getUTCSeconds();
+
+      if (seconds < 0) {
+        seconds += 60;
+        minutes--;
+      }
+      if (minutes < 0) {
+        minutes += 60;
+        hours--;
+      }
+      if (hours < 0) {
+        hours += 24;
+        days--;
+      }
+      if (days < 0) {
+        const prevMonth = new Date(now.getUTCFullYear(), now.getUTCMonth(), 0);
+        days += prevMonth.getUTCDate();
+        months--;
+      }
+      if (months < 0) {
+        months += 12;
+        years--;
+      }
+
+      document.getElementById("years").textContent = years;
+      document.getElementById("months").textContent = months;
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = hours;
+      document.getElementById("minutes").textContent = minutes;
+      document.getElementById("seconds").textContent = seconds;
+    }
+    setInterval(updateBigCounter, 1000);
+    updateBigCounter();
+    checkAge();
+  </script>
+</html>
